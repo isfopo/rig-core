@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# After a commit in rig-core, update the `core` submodule working trees in all
-# apps. Does NOT commit or push; record the bump in each app when ready.
 SUB="core"
 ROOT="$(cd "$(git rev-parse --show-toplevel)/.." && pwd)"
+APPS_DIR="$ROOT/apps"
 APPS=(rig-looper rig-meter rig-midimon rig-template)
 for app in "${APPS[@]}"; do
-  dir="$ROOT/$app"
+  dir="$APPS_DIR/$app"
   [ -d "$dir" ] || continue
   if [ -L "$dir/$SUB" ]; then
     echo "$app/$SUB is a dev symlink; skipping"
